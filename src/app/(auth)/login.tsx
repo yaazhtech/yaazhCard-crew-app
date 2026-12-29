@@ -7,9 +7,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import AuthHeader from '../../components/AuthHeader';
 import CustomButton from '../../components/CustomButton';
 import CustomInput from '../../components/CustomInput';
-import GoogleSignInButton from '../../components/GoogleSignInButton';
 import { useAuth } from '../../context/AuthContext';
-import { googleLogin, loginUser } from '../../services/auth';
+import { loginUser } from '../../services/auth';
 
 export default function LoginScreen() {
   const router = useRouter();
@@ -73,15 +72,6 @@ export default function LoginScreen() {
 
               <CustomButton title="Log in" loading={loading} onPress={handleSubmit} />
 
-              <View className="flex-row items-center my-5">
-                <View className="flex-1 h-px bg-game-muted/30" />
-                <Text className="text-game-muted px-3">or</Text>
-                <View className="flex-1 h-px bg-game-muted/30" />
-              </View>
-
-              <View className="items-center">
-                <GoogleSignInButton onSuccess={(idToken: string) => authenticate(() => googleLogin({ idToken }))} />
-              </View>
             </View>
           </View>
         </ScrollView>

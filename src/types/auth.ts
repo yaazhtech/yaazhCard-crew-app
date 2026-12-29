@@ -29,7 +29,3 @@ export interface LoginRequest {
 export interface SignupRequest extends LoginRequest {
   fullName: string;
 }
-
-export interface GoogleLoginRequest {
-  idToken: string;
-}

@@ -1,4 +1,4 @@
-import type { AuthResponse, GoogleLoginRequest, LoginRequest, SignupRequest } from '../types/auth';
+import type { AuthResponse, LoginRequest, SignupRequest } from '../types/auth';
 import { ApiError, apiRequest } from './api/client';
 
 export type { AuthResponse, AuthUser } from '../types/auth';
@@ -14,5 +14,3 @@ async function authenticate(path: string, body: object): Promise<AuthResponse> {
 export const loginUser = (request: LoginRequest) => authenticate('/auth/login', request);
 
 export const signupUser = (request: SignupRequest) => authenticate('/auth/signup', request);
-
-export const googleLogin = (request: GoogleLoginRequest) => authenticate('/auth/google', request);
