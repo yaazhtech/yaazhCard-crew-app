@@ -1,12 +1,10 @@
 import { Stack } from 'expo-router';
 import '../../global.css';
-import GoogleAuthProvider from '../components/GoogleAuthProvider';
 import { AuthProvider } from '../context/AuthContext';
 
 export default function RootLayout() {
   return (
-    <GoogleAuthProvider>
-      <AuthProvider>
+    <AuthProvider>
       <Stack
         screenOptions={{
           headerShown: false,
@@ -17,8 +15,8 @@ export default function RootLayout() {
         <Stack.Screen name="index" />
         <Stack.Screen name="(auth)" />
         <Stack.Screen name="(main)" />
+        <Stack.Screen name="game" />
       </Stack>
-      </AuthProvider>
-    </GoogleAuthProvider>
+    </AuthProvider>
   );
 }

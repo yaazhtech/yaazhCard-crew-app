@@ -167,7 +167,7 @@ export default function HomeScreen() {
               symbol="♠"
               title="Play Offline"
               subtitle="Play with friends on the same device"
-              disabled
+              onPress={() => router.push('/game/offline-setup')}
             />
 
             <GameOption
